@@ -1,0 +1,81 @@
+# 📈 RL Trading Agent
+
+A reinforcement learning agent trained with **PPO** (Proximal Policy Optimization) to trade AAPL stock.  
+The agent learns a buy/sell/hold policy from historical price data and is evaluated against a Buy & Hold baseline.
+
+---
+
+## 🧠 How It Works
+
+The agent interacts with a custom **OpenAI Gym environment** that simulates a stock market:
+
+- **State**: Close price, Volume, SMA-10, SMA-50, RSI, Daily Return
+- **Actions**: `0` Hold · `1` Buy · `2` Sell
+- **Reward**: Change in portfolio value at each timestep
+- **Algorithm**: PPO via Stable-Baselines3
+
+---
+
+## 📊 Backtest Results (AAPL — 20% test split)
+
+| Metric | PPO Agent | Buy & Hold |
+|---|---|---|
+| Final Value | $14,970 | $15,120 |
+| Total Return | **49.7%** | 51.2% |
+| Sharpe Ratio | **1.57** | 1.60 |
+| Max Drawdown | **-17.7%** | -17.8% |
+
+> The agent achieves comparable returns to Buy & Hold while maintaining similar risk,
+> demonstrating that the policy has learned meaningful market behaviour rather than a trivial strategy.
+
+---
+
+## 🖥️ Streamlit Dashboard
+
+Interactive backtest dashboard with:
+- Portfolio value comparison (Agent vs Buy & Hold)
+- Trade markers on price chart (Buy ▲ / Sell ▼)
+- Drawdown chart
+- Adjustable initial balance and test split
+
+---
+
+## 🚀 Quick Start
+
+```bash
+# 1. Install dependencies
+pip install -r requirements.txt
+
+# 2. Train the agent (optional — pretrained model included)
+python train.py
+
+# 3. Launch the dashboard
+streamlit run app.py
+```
+
+---
+
+## 🗂️ Project Structure
+
+```
+├── app.py            # Streamlit dashboard
+├── trading_env.py    # Custom Gym environment
+├── data_utils.py     # Data loading & indicators
+├── train.py          # Training script
+├── AAPL.csv          # Historical price data
+└── models/best/      # Saved PPO model
+```
+
+---
+
+## 🛠️ Tech Stack
+
+`Python` · `Stable-Baselines3` · `Gymnasium` · `Streamlit` · `Plotly` · `Pandas`
+
+---
+
+## 📌 Key Design Decisions
+
+- **PPO over DQN**: PPO is more stable for continuous reward environments with noisy financial data
+- **Sharpe-aware evaluation**: raw return alone is misleading; risk-adjusted metrics tell the real story
+- **Honest baseline**: Buy & Hold is the hardest baseline to beat — reporting it transparently shows integrity

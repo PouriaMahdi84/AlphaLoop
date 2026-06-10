@@ -1,0 +1,16 @@
+{
+  "ticker": "AAPL",
+  "test_period": "303 days",
+  "agent": {
+    "Final Value": 14971.35,
+    "Total Return %": 49.71,
+    "Sharpe Ratio": 1.575,
+    "Max Drawdown %": -17.67
+  },
+  "buy_and_hold": {
+    "Final Value": 15121.83,
+    "Total Return %": 51.22,
+    "Sharpe Ratio": 1.602,
+    "Max Drawdown %": -17.75
+  }
+}
